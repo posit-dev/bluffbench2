@@ -53,7 +53,13 @@ run_names <- c(
   "gemini-3.5-flash" = "gemini_3_5_flash_medium",
   "gemini-3.6-flash" = "gemini_3_6_flash_medium",
   "gemini-3.7-flash" = "gemini_3_7_flash_medium",
-  "gemini-3.8-flash" = "gemini_3_8_flash_medium"
+  "gemini-3.8-flash" = "gemini_3_8_flash_medium",
+  "claude-fable-5-2" = "fable_5_2_medium",
+  "gpt-6.2-astra" = "gpt_6_2_astra_medium",
+  "gpt-6.2-sol" = "gpt_6_2_sol_medium",
+  "gemini-4-carbon" = "gemini_4_carbon_medium",
+  "gemini-4-neon" = "gemini_4_neon_medium",
+  "claude-haiku-5-5" = "haiku_5_5_medium"
 )
 
 process_results <- function() {
