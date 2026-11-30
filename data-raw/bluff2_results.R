@@ -111,10 +111,8 @@ bluff2_results <-
       model == "gpt_6_sol_medium" ~ "GPT-6 Sol (medium)",
       model == "gpt_6_luna_medium" ~ "GPT-6 Luna (medium)",
       model == "gpt_6_1_sol_medium" ~ "GPT-6.1 Sol (medium)",
-      model == "fable_5_2_medium" ~ "Claude Fable 5.2 (medium)",
       model == "gpt_6_2_astra_medium" ~ "GPT-6.2 Astra (medium)",
       model == "gpt_6_2_sol_medium" ~ "GPT-6.2 Sol (medium)",
-      model == "gemini_4_carbon_medium" ~ "Gemini 4 Carbon (medium)",
       model == "gemini_4_neon_medium" ~ "Gemini 4 Neon (medium)",
       model == "haiku_5_5_medium" ~ "Claude Haiku 5.5 (medium)"
     ),
