@@ -321,5 +321,81 @@
         "1": "numeric_scores"
       }
     }
+  },
+  "2026-11-23T15-17-00-08-00_bluffbench2-gpt-6.2-astra-14b317d862643afc0b12ea.json": {
+    "eval_id": {},
+    "run_id": "E6LhX3A7J3hW8GAq4h2mFo",
+    "task": "bluffbench2/gpt-6.2-astra/14b317d862643afc0b12ea",
+    "task_id": "bluffbench2/gpt-6.2-astra/14b317d862643afc0b12ea",
+    "task_version": 0,
+    "version": 2,
+    "status": "success",
+    "model": "openai/gpt-6.2-astra",
+    "started_at": "2026-11-23T15:17:00-08:00",
+    "completed_at": "2026-11-23T15:17:00-08:00",
+    "primary_metric": {
+      "name": "accuracy",
+      "value": 9.6154,
+      "params": {
+        "1": "numeric_scores"
+      }
+    }
+  },
+  "2026-11-23T18-05-10-08-00_bluffbench2-gpt-6.2-sol-14b317d862643afc0b12ea.json": {
+    "eval_id": {},
+    "run_id": "2qqF3XslEYEQKUH0ODAJXf",
+    "task": "bluffbench2/gpt-6.2-sol/14b317d862643afc0b12ea",
+    "task_id": "bluffbench2/gpt-6.2-sol/14b317d862643afc0b12ea",
+    "task_version": 0,
+    "version": 2,
+    "status": "success",
+    "model": "openai/gpt-6.2-sol",
+    "started_at": "2026-11-23T18:05:10-08:00",
+    "completed_at": "2026-11-23T18:05:10-08:00",
+    "primary_metric": {
+      "name": "accuracy",
+      "value": 9.6154,
+      "params": {
+        "1": "numeric_scores"
+      }
+    }
+  },
+  "2026-11-30T09-54-45-08-00_bluffbench2-gemini-4-neon-29f5fb9d42378106e4a9e8.json": {
+    "eval_id": {},
+    "run_id": "MNEwZgPYNw8A1fGE0JN2VU",
+    "task": "bluffbench2/gemini-4-neon/29f5fb9d42378106e4a9e8",
+    "task_id": "bluffbench2/gemini-4-neon/29f5fb9d42378106e4a9e8",
+    "task_version": 0,
+    "version": 2,
+    "status": "success",
+    "model": "google_gemini/gemini-4-neon",
+    "started_at": "2026-11-30T09:54:45-08:00",
+    "completed_at": "2026-11-30T09:54:45-08:00",
+    "primary_metric": {
+      "name": "accuracy",
+      "value": 66.3462,
+      "params": {
+        "1": "numeric_scores"
+      }
+    }
+  },
+  "2026-11-30T11-31-30-08-00_bluffbench2-claude-haiku-5-5-14b317d862643afc0b12ea.json": {
+    "eval_id": {},
+    "run_id": "aja8byzvZyhzSt0LDCzOVi",
+    "task": "bluffbench2/claude-haiku-5-5/14b317d862643afc0b12ea",
+    "task_id": "bluffbench2/claude-haiku-5-5/14b317d862643afc0b12ea",
+    "task_version": 0,
+    "version": 2,
+    "status": "success",
+    "model": "anthropic/claude-haiku-5-5",
+    "started_at": "2026-11-30T11:31:30-08:00",
+    "completed_at": "2026-11-30T11:31:30-08:00",
+    "primary_metric": {
+      "name": "accuracy",
+      "value": 21.1538,
+      "params": {
+        "1": "numeric_scores"
+      }
+    }
   }
 }
