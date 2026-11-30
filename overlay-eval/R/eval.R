@@ -113,11 +113,14 @@ results <- purrr::list_rbind(list(
   run("gpt_5_5_medium", openai_medium("gpt-5.5")),
   run("gpt_5_4_nano_medium", openai_medium("gpt-5.4-nano")),
   run("gpt_6_astra_medium", openai_medium("gpt-6-astra")),
+  run("gpt_6_2_astra_medium", openai_medium("gpt-6.2-astra")),
+  run("gpt_6_2_sol_medium", openai_medium("gpt-6.2-sol")),
 
   run("gemini_3_flash_medium", gemini_medium("gemini-3-flash-preview")),
   run("gemini_3_1_pro_medium", gemini_medium("gemini-3.1-pro-preview")),
   run("gemini_3_5_flash_medium", gemini_medium("gemini-3.5-flash")),
-  run("gemini_3_8_flash_medium", gemini_medium("gemini-3.8-flash"))
+  run("gemini_3_8_flash_medium", gemini_medium("gemini-3.8-flash")),
+  run("gemini_4_neon_medium", gemini_medium("gemini-4-neon"))
 ))
 
 write.csv(results, "results.csv", row.names = FALSE)
