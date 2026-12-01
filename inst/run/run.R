@@ -25,7 +25,7 @@ local({
   }
 })
 
-tsk <- bluff2_task(epochs = 2)
+tsk <- bluff2_task(epochs = 2, dir = "inst/run/logs")
 
 # Each provider exposes a medium-thinking (`*_adaptive`) and a reasoning-off
 # (`*_nonthinking`) setting; the mechanism differs by provider:
@@ -87,11 +87,7 @@ openai_nonthinking <- function(model) {
 gemini_adaptive <- function(model, effort = "medium") {
   ellmer::chat_google_gemini(
     model = model,
-    api_args = list(
-      generationConfig = list(
-        thinkingConfig = list(thinkingLevel = toupper(effort))
-      )
-    )
+    params = ellmer::params(reasoning_effort = effort)
   )
 }
 
@@ -122,3 +118,8 @@ run("gemini_3_5_flash_medium", gemini_adaptive("gemini-3.5-flash"))
 run("gemini_3_6_flash_medium", gemini_adaptive("gemini-3.6-flash"))
 run("gemini_3_7_flash_medium", gemini_adaptive("gemini-3.7-flash"))
 run("gemini_3_8_flash_medium", gemini_adaptive("gemini-3.8-flash"))
+
+run("gpt_6_2_astra_medium", openai_adaptive("gpt-6.2-astra"))
+run("gpt_6_2_sol_medium", openai_adaptive("gpt-6.2-sol"))
+run("gemini_4_neon_medium", gemini_adaptive("gemini-4-neon"))
+run("haiku_5_5_medium", anthropic_adaptive("claude-haiku-5-5"))

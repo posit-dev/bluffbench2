@@ -51,6 +51,10 @@ manual_prices <- tribble(
   "gpt_6_sol_medium"        , 2               , 0.20             , 2.50                  , 10               ,
   "gpt_6_luna_medium"       , 0.10            , 0.01             , 0.125                 , 0.50             ,
   "gpt_6_1_sol_medium"      , 2               , 0.10             , 2.50                  , 10               ,
+  "gpt_6_2_astra_medium"    ,  8              , 0.40             , 10                    , 40               ,
+  "gpt_6_2_sol_medium"      ,  2              , 0.10             ,  2.50                 , 10               ,
+  "gemini_4_neon_medium"    ,  3              , 0.15             ,  3                    , 15               ,
+  "haiku_5_5_medium"       ,  0.10           , 0.01             ,  0.125                ,  0.50             ,
 )
 
 sample_costs <- sample_costs |>
@@ -107,7 +111,11 @@ bluff2_results <-
       model == "gpt_6_astra_medium" ~ "GPT-6 Astra (medium)",
       model == "gpt_6_sol_medium" ~ "GPT-6 Sol (medium)",
       model == "gpt_6_luna_medium" ~ "GPT-6 Luna (medium)",
-      model == "gpt_6_1_sol_medium" ~ "GPT-6.1 Sol (medium)"
+      model == "gpt_6_1_sol_medium" ~ "GPT-6.1 Sol (medium)",
+      model == "gpt_6_2_astra_medium" ~ "GPT-6.2 Astra (medium)",
+      model == "gpt_6_2_sol_medium" ~ "GPT-6.2 Sol (medium)",
+      model == "gemini_4_neon_medium" ~ "Gemini 4 Neon (medium)",
+      model == "haiku_5_5_medium" ~ "Claude Haiku 5.5 (medium)"
     ),
     thinking = stringr::str_detect(model, "\\(medium\\)")
   )
