@@ -45,6 +45,7 @@ gemma4_26b_a4b,Google,2026-03-31,https://ai.google.dev/gemma/docs/releases
 gemini_3_7_flash_medium,Google,2026-08-13,https://ai.google.dev/gemini-api/docs/changelog
 opus_5_medium,Anthropic,2026-07-24,https://platform.claude.com/docs/en/release-notes/overview
 fable_5_1_medium,Anthropic,2026-09-01,https://platform.claude.com/docs/en/release-notes/overview
+fable_5_2_medium,Anthropic,2026-11-09,https://platform.claude.com/docs/en/release-notes/overview
 opus_5_5_medium,Anthropic,2026-09-22,https://platform.claude.com/docs/en/release-notes/overview
 sonnet_5_5_medium,Anthropic,2026-09-28,https://platform.claude.com/docs/en/release-notes/overview
 gpt_6_sol_medium,OpenAI,2026-09-22,https://developers.openai.com/api/docs/changelog

@@ -33,28 +33,29 @@ sample_costs <- bluff2_results_raw |>
 # separately at the cached rate.
 manual_prices <- tribble(
   ~task_name                , ~input_per_mtok , ~cached_per_mtok , ~cache_write_per_mtok , ~output_per_mtok ,
-  "opus_4_8_medium"         , 5               , 0.50             , 5                     , 25               ,
+  "opus_4_8_medium"         ,  5              , 0.50             ,  5                    , 25               ,
   "fable_5_medium"          , 10              , 1                , 10                    , 50               ,
-  "sonnet_5_medium"         , 2               , 0.20             , 2.50                  , 10               ,
-  "gemini_3_5_flash_medium" , 1.50            , 0.15             , 1.50                  , 9                ,
-  "gemini_3_6_flash_medium" , 1.50            , 0.15             , 1.50                  , 7.50             ,
-  "gpt_5_5_medium"          , 5               , 0.50             , 5                     , 30               ,
-  "gpt_5_6_terra_medium"    , 2.50            , 0.25             , 2.50                  , 15               ,
-  "gpt_5_6_sol_medium"      , 5               , 0.50             , 5                     , 30               ,
+  "sonnet_5_medium"         ,  2              , 0.20             ,  2.50                 , 10               ,
+  "gemini_3_5_flash_medium" ,  1.50           , 0.15             ,  1.50                 ,  9               ,
+  "gemini_3_6_flash_medium" ,  1.50           , 0.15             ,  1.50                 ,  7.50            ,
+  "gpt_5_5_medium"          ,  5              , 0.50             ,  5                    , 30               ,
+  "gpt_5_6_terra_medium"    ,  2.50           , 0.25             ,  2.50                 , 15               ,
+  "gpt_5_6_sol_medium"      ,  5              , 0.50             ,  5                    , 30               ,
   "gpt_6_astra_medium"      , 10              , 1                , 12.50                 , 50               ,
-  "gemini_3_8_flash_medium" , 0.75            , 0.075            , 0.75                  , 3.75             ,
-  "gemini_3_7_flash_medium" , 0.75            , 0.075            , 0.75                  , 3.75             ,
-  "opus_5_medium"           , 5               , 0.50             , 6.25                  , 25               ,
+  "gemini_3_8_flash_medium" ,  0.75           , 0.075            ,  0.75                 ,  3.75            ,
+  "gemini_3_7_flash_medium" ,  0.75           , 0.075            ,  0.75                 ,  3.75            ,
+  "opus_5_medium"           ,  5              , 0.50             ,  6.25                 , 25               ,
   "fable_5_1_medium"        , 10              , 0.25             , 12.50                 , 50               ,
-  "opus_5_5_medium"         , 4             , 0.20             , 5                     , 20               ,
-  "sonnet_5_5_medium"       , 2               , 0.20             , 2.50                  , 10               ,
-  "gpt_6_sol_medium"        , 2               , 0.20             , 2.50                  , 10               ,
-  "gpt_6_luna_medium"       , 0.10            , 0.01             , 0.125                 , 0.50             ,
-  "gpt_6_1_sol_medium"      , 2               , 0.10             , 2.50                  , 10               ,
+  "fable_5_2_medium"        ,  8              , 0.20             , 10                    , 40               ,
+  "opus_5_5_medium"         ,  4              , 0.20             ,  5                    , 20               ,
+  "sonnet_5_5_medium"       ,  2              , 0.20             ,  2.50                 , 10               ,
+  "gpt_6_sol_medium"        ,  2              , 0.20             ,  2.50                 , 10               ,
+  "gpt_6_luna_medium"       ,  0.10           , 0.01             ,  0.125                ,  0.50            ,
+  "gpt_6_1_sol_medium"      ,  2              , 0.10             ,  2.50                 , 10               ,
   "gpt_6_2_astra_medium"    ,  8              , 0.40             , 10                    , 40               ,
   "gpt_6_2_sol_medium"      ,  2              , 0.10             ,  2.50                 , 10               ,
   "gemini_4_neon_medium"    ,  3              , 0.15             ,  3                    , 15               ,
-  "haiku_5_5_medium"       ,  0.10           , 0.01             ,  0.125                ,  0.50             ,
+  "haiku_5_5_medium"        ,  0.10           , 0.01             ,  0.125                ,  0.50            ,
 )
 
 sample_costs <- sample_costs |>
@@ -62,7 +63,8 @@ sample_costs <- sample_costs |>
   mutate(
     cost = if_else(
       is.na(cost) | task_name == "gemini_3_8_flash_medium",
-      ((solver_input_tokens - solver_cache_write_tokens) * input_per_mtok +
+      ((solver_input_tokens - solver_cache_write_tokens) *
+        input_per_mtok +
         solver_cached_tokens * cached_per_mtok +
         solver_cache_write_tokens * cache_write_per_mtok +
         solver_output_tokens * output_per_mtok) /
@@ -99,6 +101,7 @@ bluff2_results <-
       model == "sonnet_5_medium" ~ "Claude Sonnet 5 (medium)",
       model == "opus_5_medium" ~ "Claude Opus 5 (medium)",
       model == "fable_5_1_medium" ~ "Claude Fable 5.1 (medium)",
+      model == "fable_5_2_medium" ~ "Claude Fable 5.2 (medium)",
       model == "opus_5_5_medium" ~ "Claude Opus 5.5 (medium)",
       model == "sonnet_5_5_medium" ~ "Claude Sonnet 5.5 (medium)",
       model == "gemini_3_5_flash_medium" ~ "Gemini 3.5 Flash (medium)",

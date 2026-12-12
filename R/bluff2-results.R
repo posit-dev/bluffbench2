@@ -41,6 +41,7 @@ run_names <- c(
   "claude-sonnet-5" = "sonnet_5_medium",
   "claude-opus-5" = "opus_5_medium",
   "claude-fable-5-1" = "fable_5_1_medium",
+  "claude-fable-5-2" = "fable_5_2_medium",
   "claude-opus-5-5" = "opus_5_5_medium",
   "claude-sonnet-5-5" = "sonnet_5_5_medium",
   "gpt-5.5" = "gpt_5_5_medium",
@@ -76,23 +77,31 @@ process_results <- function() {
   results <- purrr::imap(latest, function(file, slug) {
     res <- vitals::vitals_log_read(file)
     raw <- jsonlite::read_json(file, simplifyVector = FALSE)
-    res$solver_cache_write_tokens <- vapply(raw$samples, function(sample) {
-      model <- grep(
-        paste0("/", slug, "$"),
-        names(sample$model_usage),
-        value = TRUE
-      )
-      if (length(model) == 0) {
-        return(0)
-      }
-      sample$model_usage[[model[[1]]]]$input_tokens_cache_write
-    }, numeric(1))
+    res$solver_cache_write_tokens <- vapply(
+      raw$samples,
+      function(sample) {
+        model <- grep(
+          paste0("/", slug, "$"),
+          names(sample$model_usage),
+          value = TRUE
+        )
+        if (length(model) == 0) {
+          return(0)
+        }
+        sample$model_usage[[model[[1]]]]$input_tokens_cache_write
+      },
+      numeric(1)
+    )
     res$task <- run_names[[slug]]
     res
   })
 
   results <- purrr::list_rbind(unname(results))
-  results$score <- factor(results$score, levels = c("I", "P", "C"), ordered = TRUE)
+  results$score <- factor(
+    results$score,
+    levels = c("I", "P", "C"),
+    ordered = TRUE
+  )
   results[c(
     "task",
     "id",
