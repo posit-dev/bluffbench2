@@ -105,6 +105,7 @@ run("fable_5_medium", anthropic_adaptive("claude-fable-5", fallback = "claude-op
 run("sonnet_5_medium", anthropic_adaptive("claude-sonnet-5"))
 run("opus_5_medium", anthropic_adaptive("claude-opus-5"))
 run("fable_5_1_medium", anthropic_adaptive("claude-fable-5-1", fallback = "claude-opus-5"))
+run("fable_5_2_medium", anthropic_adaptive("claude-fable-5-2"))
 run("opus_5_5_medium", anthropic_adaptive("claude-opus-5-5"))
 run("sonnet_5_5_medium", anthropic_adaptive("claude-sonnet-5-5"))
 run("gpt_5_5_medium", openai_adaptive("gpt-5.5"))

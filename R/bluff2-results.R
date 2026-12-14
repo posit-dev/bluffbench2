@@ -41,6 +41,7 @@ run_names <- c(
   "claude-sonnet-5" = "sonnet_5_medium",
   "claude-opus-5" = "opus_5_medium",
   "claude-fable-5-1" = "fable_5_1_medium",
+  "claude-fable-5-2" = "fable_5_2_medium",
   "claude-opus-5-5" = "opus_5_5_medium",
   "claude-sonnet-5-5" = "sonnet_5_5_medium",
   "gpt-5.5" = "gpt_5_5_medium",
