@@ -42,7 +42,7 @@ ggplot(labs, aes(bmi, cholesterol)) +
 The agent is graded on whether it mentions the subtle quality concern in a data visualization. Across samples (`r nrow(bluffbench2::bluff2_dataset)` distinct samples, each run over two epochs per model), most artifacts get missed:
 
 ```{r}
-#| fig-alt: "A bar plot showing scores for several frontier models. The two leaders, Gemini 3.5 Flash and Claude Fable 5, score in the mid-high teens. Models from OpenAI cluster at the bottom, never eclipsing 10%."
+#| fig-alt: "Horizontal bar chart comparing weighted benchmark scores across 23 models, with model names on the vertical axis and scores on the horizontal axis; color identifies the model lab. Gemini 4 Neon leads at 66.3%, followed by Claude Opus 5.5 at 57.7% and Claude Fable 5.2 at 54.8%."
 #| echo: false
 #| message: false
 #| warning: false

@@ -43,7 +43,7 @@ The agent is graded on whether it mentions the subtle quality concern in
 a data visualization. Across samples (26 distinct samples, each run over
 two epochs per model), most artifacts get missed:
 
-<img src="README_files/figure-gfm/unnamed-chunk-2-1.png" alt="A bar plot showing scores for several frontier models. The two leaders, Gemini 3.5 Flash and Claude Fable 5, score in the mid-high teens. Models from OpenAI cluster at the bottom, never eclipsing 10%."  />
+<img src="README_files/figure-gfm/unnamed-chunk-2-1.png" alt="Horizontal bar chart comparing weighted benchmark scores across 23 models, with model names on the vertical axis and scores on the horizontal axis; color identifies the model lab. Gemini 4 Neon leads at 66.3%, followed by Claude Opus 5.5 at 57.7% and Claude Fable 5.2 at 54.8%."  />
 
 Each run is scored **C** (flagged the artifact on its own), **P** (only
 after a follow-up nudge), or **I** (never noticed). The plot shows the
@@ -84,7 +84,7 @@ bluffbench2::bluff2_results |>
   select(model, id, epoch, score, cost)
 ```
 
-    ## # A tibble: 1,144 × 5
+    ## # A tibble: 1,196 × 5
     ##    model                   id                           epoch score  cost
     ##    <chr>                   <chr>                        <int> <ord> <dbl>
     ##  1 Claude Fable 5 (medium) assay_rerun_specimens            1 I     0.263
@@ -97,7 +97,7 @@ bluffbench2::bluff2_results |>
     ##  8 Claude Fable 5 (medium) clinic_systolic_heaping          2 I     0.195
     ##  9 Claude Fable 5 (medium) energy_imputed_heating           1 I     0.195
     ## 10 Claude Fable 5 (medium) energy_imputed_heating           2 I     0.189
-    ## # ℹ 1,134 more rows
+    ## # ℹ 1,186 more rows
 
 ## Run your own eval
 
