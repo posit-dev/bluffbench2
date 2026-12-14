@@ -397,5 +397,24 @@
         "1": "numeric_scores"
       }
     }
+  },
+  "2026-12-14T09-09-41-06-00_bluffbench2-gpt-6.3-astra-14b317d862643afc0b12ea.json": {
+    "eval_id": {},
+    "run_id": "K1NkdHykMKAzVjB7aQ0PMl",
+    "task": "bluffbench2/gpt-6.3-astra/14b317d862643afc0b12ea",
+    "task_id": "bluffbench2/gpt-6.3-astra/14b317d862643afc0b12ea",
+    "task_version": 0,
+    "version": 2,
+    "status": "success",
+    "model": "openai/gpt-6.3-astra",
+    "started_at": "2026-12-14T09:09:41-06:00",
+    "completed_at": "2026-12-14T09:09:41-06:00",
+    "primary_metric": {
+      "name": "accuracy",
+      "value": 21.1538,
+      "params": {
+        "1": "numeric_scores"
+      }
+    }
   }
 }

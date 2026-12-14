@@ -56,6 +56,7 @@ run_names <- c(
   "gemini-3.8-flash" = "gemini_3_8_flash_medium",
   "gpt-6.2-astra" = "gpt_6_2_astra_medium",
   "gpt-6.2-sol" = "gpt_6_2_sol_medium",
+  "gpt-6.3-astra" = "gpt_6_3_astra_medium",
   "gemini-4-neon" = "gemini_4_neon_medium",
   "claude-haiku-5-5" = "haiku_5_5_medium"
 )
