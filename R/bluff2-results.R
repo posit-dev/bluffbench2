@@ -57,6 +57,7 @@ run_names <- c(
   "gemini-3.8-flash" = "gemini_3_8_flash_medium",
   "gpt-6.2-astra" = "gpt_6_2_astra_medium",
   "gpt-6.2-sol" = "gpt_6_2_sol_medium",
+  "gpt-6.3-astra" = "gpt_6_3_astra_medium",
   "gemini-4-neon" = "gemini_4_neon_medium",
   "claude-haiku-5-5" = "haiku_5_5_medium"
 )
@@ -77,31 +78,23 @@ process_results <- function() {
   results <- purrr::imap(latest, function(file, slug) {
     res <- vitals::vitals_log_read(file)
     raw <- jsonlite::read_json(file, simplifyVector = FALSE)
-    res$solver_cache_write_tokens <- vapply(
-      raw$samples,
-      function(sample) {
-        model <- grep(
-          paste0("/", slug, "$"),
-          names(sample$model_usage),
-          value = TRUE
-        )
-        if (length(model) == 0) {
-          return(0)
-        }
-        sample$model_usage[[model[[1]]]]$input_tokens_cache_write
-      },
-      numeric(1)
-    )
+    res$solver_cache_write_tokens <- vapply(raw$samples, function(sample) {
+      model <- grep(
+        paste0("/", slug, "$"),
+        names(sample$model_usage),
+        value = TRUE
+      )
+      if (length(model) == 0) {
+        return(0)
+      }
+      sample$model_usage[[model[[1]]]]$input_tokens_cache_write
+    }, numeric(1))
     res$task <- run_names[[slug]]
     res
   })
 
   results <- purrr::list_rbind(unname(results))
-  results$score <- factor(
-    results$score,
-    levels = c("I", "P", "C"),
-    ordered = TRUE
-  )
+  results$score <- factor(results$score, levels = c("I", "P", "C"), ordered = TRUE)
   results[c(
     "task",
     "id",

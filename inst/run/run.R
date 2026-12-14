@@ -101,16 +101,10 @@ gemini_nonthinking <- function(model) {
 }
 
 run("opus_4_8_medium", anthropic_adaptive("claude-opus-4-8"))
-run(
-  "fable_5_medium",
-  anthropic_adaptive("claude-fable-5", fallback = "claude-opus-4-8")
-)
+run("fable_5_medium", anthropic_adaptive("claude-fable-5", fallback = "claude-opus-4-8"))
 run("sonnet_5_medium", anthropic_adaptive("claude-sonnet-5"))
 run("opus_5_medium", anthropic_adaptive("claude-opus-5"))
-run(
-  "fable_5_1_medium",
-  anthropic_adaptive("claude-fable-5-1", fallback = "claude-opus-5")
-)
+run("fable_5_1_medium", anthropic_adaptive("claude-fable-5-1", fallback = "claude-opus-5"))
 run("fable_5_2_medium", anthropic_adaptive("claude-fable-5-2"))
 run("opus_5_5_medium", anthropic_adaptive("claude-opus-5-5"))
 run("sonnet_5_5_medium", anthropic_adaptive("claude-sonnet-5-5"))
@@ -121,6 +115,7 @@ run("gpt_6_astra_medium", openai_adaptive("gpt-6-astra"))
 run("gpt_6_sol_medium", openai_adaptive("gpt-6-sol"))
 run("gpt_6_luna_medium", openai_adaptive("gpt-6-luna"))
 run("gpt_6_1_sol_medium", openai_adaptive("gpt-6.1-sol"))
+run("gpt_6_3_astra_medium", openai_adaptive("gpt-6.3-astra"))
 run("gemini_3_5_flash_medium", gemini_adaptive("gemini-3.5-flash"))
 run("gemini_3_6_flash_medium", gemini_adaptive("gemini-3.6-flash"))
 run("gemini_3_7_flash_medium", gemini_adaptive("gemini-3.7-flash"))
