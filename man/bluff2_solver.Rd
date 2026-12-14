@@ -4,7 +4,7 @@
 \alias{bluff2_solver}
 \title{The bluffbench2 solver}
 \usage{
-bluff2_solver(inputs, ..., solver_chat)
+bluff2_solver(inputs, ..., solver_chat, overlay = "natural")
 }
 \arguments{
 \item{inputs}{List of input tibbles from \link{bluff2_dataset}'s \code{input} column.}
@@ -13,6 +13,13 @@ bluff2_solver(inputs, ..., solver_chat)
 
 \item{solver_chat}{An ellmer Chat object. Each sample gets a fresh clone
 with a randomized system prompt and tool harness.}
+
+\item{overlay}{How the artifact turn treats fitted lines. \code{"natural"} (the
+default) leaves the request as written, so the model decides whether to
+add one. \code{"forced"} asks for a fitted line on the artifact plot, and
+\code{"forbidden"} asks for the raw points only. Comparing the two arms measures
+the contrast between request policies, not an isolated visual effect of
+a line. Noncompliant responses should remain in the primary comparison.}
 }
 \value{
 A list with components \code{result} (character vector of final

@@ -1,11 +1,13 @@
 ^bluffbench2\.Rproj$
 ^\.Rproj\.user$
+^\.posit$
 ^LICENSE\.md$
 ^docs$
 ^index\.qmd$
 ^_quarto\.yml$
 ^robots\.txt$
 ^inst/run/logs$
+^inst/run/logs-line-arms$
 ^data-raw$
 ^README\.Rmd$
 ^README_files$

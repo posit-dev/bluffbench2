@@ -33,6 +33,7 @@ Imports:
 Suggests:
     dplyr,
     ggplot2,
+    tidyr,
     tidyverse,
     usethis,
     yaml
@@ -41,4 +42,4 @@ Remotes:
     tidyverse/vitals
 URL: https://github.com/posit-dev/bluffbench2
 BugReports: https://github.com/posit-dev/bluffbench2/issues
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.0

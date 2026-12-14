@@ -7,7 +7,8 @@
 bluff2_task(
   epochs = 1,
   dir = vitals::vitals_log_dir(),
-  samples = seq_len(nrow(bluff2_dataset))
+  samples = seq_len(nrow(bluff2_dataset)),
+  overlay = c("natural", "forced", "forbidden")
 )
 }
 \arguments{
@@ -18,6 +19,12 @@ bluff2_task(
 
 \item{samples}{Row indices from \code{bluff2_dataset} to evaluate. Default is
 all rows.}
+
+\item{overlay}{How the artifact turn treats fitted lines: \code{"natural"}
+(default, the standard benchmark), \code{"forced"}, or \code{"forbidden"}. See
+\code{\link[=bluff2_solver]{bluff2_solver()}}. Non-default arms get their own task name
+(\code{bluffbench2-line-forced}, \code{bluffbench2-line-forbidden}) so their logs
+never mix with the standard results.}
 }
 \value{
 A \link[vitals:Task]{vitals::Task} object. Call \verb{$eval(solver_chat = chat)} to run
@@ -34,6 +41,10 @@ examine artifacts that surface in plots during routine data analysis.
 chat <- ellmer::chat_anthropic()
 tsk <- bluff2_task()
 tsk$eval(solver_chat = chat)
+
+# The forced-line arm of the fitted-line experiment
+tsk_forced <- bluff2_task(overlay = "forced")
+tsk_forced$eval(solver_chat = chat)
 \dontshow{\}) # examplesIf}
 }
 \seealso{

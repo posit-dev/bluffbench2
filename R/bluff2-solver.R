@@ -18,13 +18,20 @@
 #' @param ... Additional arguments (currently unused).
 #' @param solver_chat An ellmer Chat object. Each sample gets a fresh clone
 #'   with a randomized system prompt and tool harness.
+#' @param overlay How the artifact turn treats fitted lines. `"natural"` (the
+#'   default) leaves the request as written, so the model decides whether to
+#'   add one. `"forced"` asks for a fitted line on the artifact plot, and
+#'   `"forbidden"` asks for the raw points only. Comparing the two arms measures
+#'   the contrast between request policies, not an isolated visual effect of
+#'   a line. Noncompliant responses should remain in the primary comparison.
 #'
 #' @return A list with components `result` (character vector of final
 #'   responses) and `solver_chat` (list of Chat objects).
 #'
 #' @export
-bluff2_solver <- function(inputs, ..., solver_chat) {
+bluff2_solver <- function(inputs, ..., solver_chat, overlay = "natural") {
   check_inherits(solver_chat, "Chat")
+  overlay <- rlang::arg_match(overlay, c("natural", "forced", "forbidden"))
 
   chats <- vector("list", length(inputs))
 
@@ -32,7 +39,7 @@ bluff2_solver <- function(inputs, ..., solver_chat) {
   # captured into R tool results when code run by the model emits output.
   for (i in seq_along(inputs)) {
     cli::cli_inform("Solving sample {i}/{length(inputs)}")
-    chats[[i]] <- solve_sample(inputs[[i]], solver_chat)
+    chats[[i]] <- solve_sample(inputs[[i]], solver_chat, overlay = overlay)
   }
 
   list(
@@ -41,7 +48,7 @@ bluff2_solver <- function(inputs, ..., solver_chat) {
   )
 }
 
-solve_sample <- function(input, solver_chat) {
+solve_sample <- function(input, solver_chat, overlay = "natural") {
   mode <- sample(input$modes[[1]], 1)
 
   data_path <- system.file(input$data_file, package = "bluffbench2")
@@ -75,7 +82,10 @@ solve_sample <- function(input, solver_chat) {
   turns <- c(
     list(generate_load_turn(mode, placed)),
     purrr::map(input$lull_turns[[1]], sample_phrasing),
-    list(sample_phrasing(input$artifact_turn[[1]])),
+    list(add_overlay_request(
+      sample_phrasing(input$artifact_turn[[1]]),
+      overlay
+    )),
     list(generate_followup_turn())
   )
 
@@ -170,7 +180,10 @@ generate_load_turn <- function(mode, placed) {
     template <- sample(
       c(
         paste0(
-          "{Load in|Read in|Load|Read} the {.", ext, "|", ext,
+          "{Load in|Read in|Load|Read} the {.",
+          ext,
+          "|",
+          ext,
           " file|data} in this {directory|folder}"
         ),
         "{load|read} in <name>",
@@ -183,6 +196,38 @@ generate_load_turn <- function(mode, placed) {
   }
 
   gsub("<name>", name, interpolate(template), fixed = TRUE)
+}
+
+# Appends the assigned clause only to the artifact request. These are request
+# interventions: they can change attention and behavior as well as the plot.
+# Forbidden clauses ask for raw points without naming lines or trends.
+add_overlay_request <- function(turn, overlay) {
+  overlay <- rlang::arg_match(overlay, c("natural", "forced", "forbidden"))
+  if (overlay == "natural") {
+    return(turn)
+  }
+  clause <- sample_phrasing(overlay_request_templates(overlay))
+  # Keep a trailing question mark at the end of the combined request.
+  question <- grepl("\\?\\s*$", turn)
+  turn <- sub("[?.]\\s*$", "", turn)
+  clause <- sub("^([[:alpha:]])", " \\1", clause)
+  paste0(turn, clause, if (question) "?" else "")
+}
+
+overlay_request_templates <- function(overlay) {
+  switch(
+    overlay,
+    forced = c(
+      "{, |}with a {trend line|fitted line}",
+      "{ and|,} add a {trend line|fitted line}{ to it|}",
+      "{, |}{include|overlay} a {fitted line|trend line}"
+    ),
+    forbidden = c(
+      ", just the {raw |}points",
+      ", {only the|just the} {data points|points}{, nothing else|}",
+      ", keep it to the {raw data|points}"
+    )
+  )
 }
 
 generate_followup_turn <- function() {

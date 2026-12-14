@@ -5,3 +5,5 @@ plans/
 /.quarto/
 
 **/*.quarto_ipynb
+/inst/run/logs-line-arms/
+/.posit/
