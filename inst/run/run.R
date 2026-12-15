@@ -123,5 +123,9 @@ run("gemini_3_8_flash_medium", gemini_adaptive("gemini-3.8-flash"))
 
 run("gpt_6_2_astra_medium", openai_adaptive("gpt-6.2-astra"))
 run("gpt_6_2_sol_medium", openai_adaptive("gpt-6.2-sol"))
+# Note on the Gemini 4 Neon run: Gemini 4 Neon was run in batches because of API
+# rate limits. The saved transcripts were then graded together, using the same
+# grader and scorer prompt as every other model. The result is comparable with the rest of the
+# benchmark.
 run("gemini_4_neon_medium", gemini_adaptive("gemini-4-neon"))
 run("haiku_5_5_medium", anthropic_adaptive("claude-haiku-5-5"))
